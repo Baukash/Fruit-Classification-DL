@@ -1,51 +1,125 @@
 # Fruit Classification Using Deep Learning
 
-**CSCI1409 — Deep Learning Final Project**  
-**Option A:** Image Classification · **Framework:** PyTorch
+**Course:** CSCI1409 — Deep Learning Final Project  
+**Project option:** Option A — Image Classification  
+**Framework:** PyTorch  
+**Project status:** Experiments completed
 
+## 1. Project Overview
 
-## Project Overview
+This project investigates how well deep learning models classify fruit in real-world smartphone photographs. It compares a custom convolutional neural network (CNN) trained from scratch with pretrained ResNet18 models. It also examines data augmentation and the difference between performance on the public training/validation dataset and an independently collected test set.
 
-This project investigates deep learning approaches to classifying five common fruits from photographs. It compares a custom convolutional neural network (CNN) with pretrained ResNet18 models and examines the effect of data augmentation on classification performance and generalization to real-world images.
+The five target classes are **Apple, Banana, Grape, Kiwi, and Orange**.
 
-## Fruit Classes
+## 2. Datasets
 
-| Class ID | Class | Independent test images |
-|:---:|---|---:|
-| 0 | Apple | 30 |
-| 1 | Banana | 30 |
-| 2 | Grape | 30 |
-| 3 | Kiwi | 30 |
-| 4 | Orange | 30 |
-| | **Total** | **150** |
+### Training and validation data
 
-## Datasets
+Training and validation use the public **Fruits-360** dataset, with the selected five classes prepared for this project. The training and validation DataLoaders used in the experiments contained 15,740 and 7,875 images, respectively.
 
-### Training and Validation
+- Dataset: Fruits-360
+- Source: Kaggle Fruits-360 dataset
+- Dataset page / exact version: https://www.kaggle.com/datasets/moltean/fruits
+- The public training dataset is not duplicated in this repository; attach/download the dataset separately when reproducing the notebook.
 
-Publicly available image datasets will be used for training and validation. Dataset selection and preparation will consider class coverage, image diversity, label accuracy, class imbalance, licensing, duplicate images, and potential data leakage. The selected sources, versions, and final split sizes will be documented once finalized.
+### Independent test data
 
-### Independent Test Dataset
+The independent test set contains **150 original smartphone photographs**, collected and manually labeled for this project. It contains 30 images per class.
 
-The test dataset contains 150 original smartphone photographs collected and manually labeled by the student. Each class contains 30 images representing different real-world conditions.
+| Class | Images |
+|---|---:|
+| Apple | 30 |
+| Banana | 30 |
+| Grape | 30 |
+| Kiwi | 30 |
+| Orange | 30 |
+| **Total** | **150** |
 
-| Photography condition | Images per class | Total |
-|---|---:|---:|
-| Clean background | 8 | 40 |
-| Noisy background | 7 | 35 |
-| Different distances | 5 | 25 |
-| Bad lighting or partial visibility | 5 | 25 |
-| Peeled or sliced | 5 | 25 |
-| **Total** | **30** | **150** |
+The photographs represent several conditions:
 
-The independent test set is reserved exclusively for final evaluation and will not be used for training, validation, hyperparameter tuning, or checkpoint selection.
+| Photography condition | Images |
+|---|---:|
+| Clean background | 40 |
+| Noisy background | 35 |
+| Different distances | 25 |
+| Bad lighting or partial visibility | 25 |
+| Peeled or sliced | 25 |
+| **Total** | **150** |
 
-## Repository Structure
+The independent test set was kept separate from model training and validation and was used for final evaluation. It was not used for gradient updates or checkpoint selection.
+
+## 3. Models and Experimental Design
+
+The project includes eight completed experiments:
+
+| Experiment | Model | Seed | Data augmentation |
+|---|---|---:|---|
+| EXP-01 | Baseline CNN | 42 | No |
+| EXP-02 | Baseline CNN | 123 | No |
+| EXP-03 | Baseline CNN | 2026 | No |
+| EXP-04 | Baseline CNN | 42 | Yes |
+| EXP-05 | Frozen ResNet18 | 42 | No |
+| EXP-06 | Fine-tuned ResNet18 | 42 | No |
+| EXP-07 | Fine-tuned ResNet18 | 123 | No |
+| EXP-08 | Fine-tuned ResNet18 | 2026 | No |
+
+- **Baseline CNN:** a custom CNN trained from scratch.
+- **CNN with augmentation:** the same CNN trained with stochastic data augmentation.
+- **Frozen ResNet18:** a pretrained ResNet18 feature extractor with a trainable five-class classification head.
+- **Fine-tuned ResNet18:** a pretrained ResNet18 adapted to the five fruit classes by training the network parameters.
+
+The Baseline CNN and Fine-tuned ResNet18 were each evaluated across three random seeds. The augmentation and Frozen ResNet18 experiments were each run with seed 42; their results are single-run results and should not be interpreted as multi-seed averages.
+
+## 4. Independent Test Results
+
+The primary metric is **Macro-F1**, because it gives equal importance to each fruit class. Accuracy is also reported.
+
+| Experiment | Model | Test accuracy | Test Macro-F1 |
+|---|---|---:|---:|
+| EXP-01 | Baseline CNN, seed 42 | 0.220 | 0.121 |
+| EXP-02 | Baseline CNN, seed 123 | 0.160 | 0.088 |
+| EXP-03 | Baseline CNN, seed 2026 | 0.213 | 0.119 |
+| **Baseline mean** | **3 seeds** | **0.198** | **0.109** |
+| EXP-04 | Baseline CNN with augmentation, seed 42 | 0.253 | 0.173 |
+| EXP-05 | Frozen ResNet18, seed 42 | **0.400** | **0.285** |
+| EXP-06 | Fine-tuned ResNet18, seed 42 | 0.307 | 0.180 |
+| EXP-07 | Fine-tuned ResNet18, seed 123 | 0.307 | 0.206 |
+| EXP-08 | Fine-tuned ResNet18, seed 2026 | 0.293 | 0.169 |
+| **Fine-tuned mean** | **3 seeds** | **0.302** | **0.185** |
+
+### Main observations
+
+1. The three-seed Fine-tuned ResNet18 mean Macro-F1 (0.185) is higher than the three-seed Baseline CNN mean (0.109), an absolute difference of 0.076.
+2. The Frozen ResNet18 achieved the highest single-run independent test result (accuracy 0.400, Macro-F1 0.285). Since it was evaluated with only one seed, this is an observed single-run result, not evidence of statistically reliable superiority.
+3. The augmentation experiment achieved a higher single-run Macro-F1 than the unaugmented Baseline CNN with seed 42 (0.173 versus 0.121).
+4. Validation performance was close to perfect, while independent test performance was substantially lower. This indicates a significant generalization gap. A difference between the Fruits-360 images and real smartphone photographs (domain shift) is a plausible contributing factor.
+
+## 5. Error and Robustness Analysis
+
+The project includes:
+
+- Confusion matrices and per-class precision, recall, and F1-scores.
+- Analysis of misclassified independent-test images.
+- Grouping of errors by photography condition.
+- Comparison of performance across clean backgrounds, noisy backgrounds, different distances, poor lighting/partial visibility, and peeled or sliced fruit.
+- Analysis of prediction confidence, including incorrect predictions made with high confidence.
+
+These analyses show that the models can be overconfident on unfamiliar real-world images. The independent test results therefore provide a more realistic assessment of generalization than validation metrics alone.
+
+## 6. Repository Structure
 
 ```text
-.
+Fruit-Classification/
 ├── README.md
-└── Test Data Set/
+├── requirements.txt
+├── deeplearningfruitclassifierproject.ipynb
+├── .gitignore
+├── histories/
+├── logs/
+├── plots/
+├── predictions/
+├── results/
+└── Test Dataset/
     ├── Apple/
     ├── Banana/
     ├── Grape/
@@ -53,40 +127,36 @@ The independent test set is reserved exclusively for final evaluation and will n
     └── Orange/
 ```
 
-Each fruit directory contains the following subdirectories:
+The test-image folders may contain subfolders for the photography conditions. The eight trained model checkpoint files (`.pth`) are hosted separately on Google Drive because of their size.
 
-```text
-Fruit/
-├── Bad_Light_or_Partly_Visible/
-├── Clean_Background/
-├── Diff_Dist/
-├── Noisy_Background/
-└── Peeled_or_Sliced/
-```
+**Model checkpoints:** [ADD THE GOOGLE DRIVE FOLDER LINK; set access to Anyone with the link — Viewer]
 
-## Experimental Design
+## 7. Reproducibility
 
-| Model / experiment | Description |
-|---|---|
-| Baseline CNN | Custom CNN trained from scratch without data augmentation. |
-| CNN with augmentation | The same CNN trained with data augmentation to assess its effect. |
-| Frozen ResNet18 | Pretrained ResNet18 with frozen feature extraction layers and a trainable classification head. |
-| Fine-tuned ResNet18 | Pretrained ResNet18 adapted to the five-class classification task through fine-tuning. |
+The repository includes the notebook, experiment histories, experiment log, plots, result tables, and saved predictions. To reproduce the experiments:
 
-The main model comparison will use three random seeds (`42`, `123`, `2026`). Models will be compared using consistent data splits and evaluation procedures.
+1. Set up a Python environment and install the dependencies listed in `requirements.txt`.
+2. Make the Fruits-360 training/validation dataset available to the notebook using the documented Kaggle dataset source.
+3. Make the independent test dataset available at the path expected by the notebook, or update the dataset path configuration.
+4. Run the notebook cells in order.
+5. For inference only, load a selected `.pth` checkpoint and use the same class order and preprocessing used during training.
 
-## Evaluation
+The experiments use random seeds `42`, `123`, and `2026` where indicated in the experiment table. The independent test set must remain separate from training, validation, hyperparameter tuning, and checkpoint selection.
 
-**Macro F1-score** is the primary evaluation metric. The evaluation will also include accuracy, per-class precision, recall and F1-score, confusion matrices, training and validation learning curves, and qualitative analysis of at least ten misclassified test images, where available.
+## 8. Limitations
 
-## Data Integrity and Reproducibility
+- The independent test set contains 150 images, with 30 images per class; a larger and more diverse test set would provide stronger evidence.
+- The Frozen ResNet18 and augmentation comparisons are single-seed experiments.
+- Near-perfect validation results did not transfer to the independent smartphone-photo test set.
+- Domain shift is a plausible explanation for the generalization gap, but this project does not establish it as the only cause.
+- Exact and near-duplicate checks do not, by themselves, prove that every physical fruit instance is independent across all dataset splits.
 
-- Keep the independent test set fixed before training begins.
-- Keep photographs of the same physical object within the same dataset split.
-- Investigate exact and near-duplicate images before training.
-- Apply stochastic data augmentation only to training images.
-- Select model checkpoints and tune hyperparameters using validation data only.
-- Record dataset sources, versions, preprocessing, hyperparameters, random seeds, and experiment results, including unsuccessful runs.
-- Save final model predictions and provide a reproducible inference example.
+## 9. AI Use Disclosure
 
-## Project Status
+AI assistance was used for explanations, debugging support, code suggestions, and documentation feedback. I ran and reviewed the code, collected and labeled the independent test photographs, checked the experimental outputs, and am responsible for the analysis and conclusions.
+
+## 10. Links
+
+- **GitHub repository:** https://github.com/Baukash/Fruit-Classification-DL
+- **Trained model checkpoints:** https://drive.google.com/drive/folders/1j7amN5phOB7_NLy52QqnH_5H5lzJspCJ?usp=sharing
+- **Fruits-360 dataset source:** https://www.kaggle.com/datasets/moltean/fruits
