@@ -1,0 +1,42 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Public training and validation datasets
+train_dataset/
+val_dataset/
+training_dataset/
+fruits-360/
+
+# Kaggle credentials
+kaggle.json
+
+# Model weights
+*.pth
+*.pt
+*.ckpt
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local utility scripts
+clear.py
+
+# Private original photographs
+Original_Test_Dataset/
+
+# Archives
+*.zip
