@@ -1,0 +1,41 @@
+Experiment ID,Model,Seed,Condition,Images,Correct Predictions,Accuracy,Macro-F1
+EXP-01,Baseline CNN,42,Bad_Light_or_Partly_Visible,25,5,0.2,0.11400966183574879
+EXP-01,Baseline CNN,42,Clean_Background,40,8,0.2,0.06666666666666667
+EXP-01,Baseline CNN,42,Diff_Dist,25,6,0.24,0.12857142857142856
+EXP-01,Baseline CNN,42,Noisy_Background,35,8,0.22857142857142856,0.1298245614035088
+EXP-01,Baseline CNN,42,Peeled_or_Sliced,25,6,0.24,0.12407407407407407
+EXP-02,Baseline CNN,123,Bad_Light_or_Partly_Visible,25,6,0.24,0.1608080808080808
+EXP-02,Baseline CNN,123,Clean_Background,40,1,0.025,0.016666666666666666
+EXP-02,Baseline CNN,123,Diff_Dist,25,5,0.2,0.07407407407407407
+EXP-02,Baseline CNN,123,Noisy_Background,35,7,0.2,0.09725490196078432
+EXP-02,Baseline CNN,123,Peeled_or_Sliced,25,5,0.2,0.08695652173913043
+EXP-03,Baseline CNN,2026,Bad_Light_or_Partly_Visible,25,5,0.2,0.12114285714285714
+EXP-03,Baseline CNN,2026,Clean_Background,40,8,0.2,0.06666666666666667
+EXP-03,Baseline CNN,2026,Diff_Dist,25,6,0.24,0.13563218390804596
+EXP-03,Baseline CNN,2026,Noisy_Background,35,7,0.2,0.10896057347670252
+EXP-03,Baseline CNN,2026,Peeled_or_Sliced,25,6,0.24,0.12407407407407407
+EXP-04,Baseline CNN Augmented,42,Bad_Light_or_Partly_Visible,25,8,0.32,0.2463458110516934
+EXP-04,Baseline CNN Augmented,42,Clean_Background,40,8,0.2,0.06666666666666667
+EXP-04,Baseline CNN Augmented,42,Diff_Dist,25,7,0.28,0.18409937888198757
+EXP-04,Baseline CNN Augmented,42,Noisy_Background,35,8,0.22857142857142856,0.13563218390804596
+EXP-04,Baseline CNN Augmented,42,Peeled_or_Sliced,25,7,0.28,0.17523809523809525
+EXP-05,Frozen ResNet18,42,Bad_Light_or_Partly_Visible,25,8,0.32,0.2028985507246377
+EXP-05,Frozen ResNet18,42,Clean_Background,40,21,0.525,0.3941880341880342
+EXP-05,Frozen ResNet18,42,Diff_Dist,25,8,0.32,0.18754578754578755
+EXP-05,Frozen ResNet18,42,Noisy_Background,35,11,0.3142857142857143,0.18161764705882352
+EXP-05,Frozen ResNet18,42,Peeled_or_Sliced,25,12,0.48,0.36240601503759395
+EXP-06,Fine-tuned ResNet18,42,Bad_Light_or_Partly_Visible,25,6,0.24,0.14666666666666667
+EXP-06,Fine-tuned ResNet18,42,Clean_Background,40,15,0.375,0.21404853128991058
+EXP-06,Fine-tuned ResNet18,42,Diff_Dist,25,8,0.32,0.18
+EXP-06,Fine-tuned ResNet18,42,Noisy_Background,35,9,0.2571428571428571,0.15888888888888889
+EXP-06,Fine-tuned ResNet18,42,Peeled_or_Sliced,25,8,0.32,0.18666666666666668
+EXP-07,Fine-tuned ResNet18,123,Bad_Light_or_Partly_Visible,25,4,0.16,0.1075098814229249
+EXP-07,Fine-tuned ResNet18,123,Clean_Background,40,16,0.4,0.31111111111111117
+EXP-07,Fine-tuned ResNet18,123,Diff_Dist,25,10,0.4,0.32028985507246377
+EXP-07,Fine-tuned ResNet18,123,Noisy_Background,35,9,0.2571428571428571,0.1431578947368421
+EXP-07,Fine-tuned ResNet18,123,Peeled_or_Sliced,25,7,0.28,0.16
+EXP-08,Fine-tuned ResNet18,2026,Bad_Light_or_Partly_Visible,25,6,0.24,0.14666666666666667
+EXP-08,Fine-tuned ResNet18,2026,Clean_Background,40,15,0.375,0.22476190476190477
+EXP-08,Fine-tuned ResNet18,2026,Diff_Dist,25,7,0.28,0.16
+EXP-08,Fine-tuned ResNet18,2026,Noisy_Background,35,9,0.2571428571428571,0.14234234234234236
+EXP-08,Fine-tuned ResNet18,2026,Peeled_or_Sliced,25,7,0.28,0.16

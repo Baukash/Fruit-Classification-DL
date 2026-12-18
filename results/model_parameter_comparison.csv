@@ -1,0 +1,4 @@
+Model,Total Parameters,Trainable Parameters,Frozen Parameters,Trainable (%)
+Baseline CNN,98565,98565,0,100.0
+Frozen ResNet18,11179077,2565,11176512,0.02294464918704827
+Fine-tuned ResNet18,11179077,11179077,0,100.0
