@@ -3,7 +3,6 @@
 **CSCI1409 — Deep Learning Final Project**  
 **Option A:** Image Classification · **Framework:** PyTorch
 
-![Classes](https://img.shields.io/badge/Classes-5-green) ![Test images](https://img.shields.io/badge/Test%20images-150-blue) ![Framework](https://img.shields.io/badge/Framework-PyTorch-EE4C2C) ![Status](https://img.shields.io/badge/Status-In%20progress-yellow)
 
 ## Project Overview
 
